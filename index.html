@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descarga Segura</title>
+    <style>
+        /* Fondo minimalista con transición animada */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa, #c3cfe2, #e0eafc);
+            background-size: 400% 400%;
+            animation: gradientBg 15s ease infinite;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            color: #333;
+            overflow: hidden;
+        }
+
+        @keyframes gradientBg {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Tarjeta de descarga contenedor */
+        .card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 40px;
+            border-radius: 28px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            text-align: center;
+            max-width: 380px;
+            width: 90%;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        /* Icono de la App animado */
+        .app-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, #4f46e5, #3b82f6);
+            border-radius: 24px;
+            margin: 0 auto 24px auto;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 36px;
+            font-weight: bold;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.3);
+        }
+
+        h1 {
+            font-size: 24px;
+            margin: 0 0 8px 0;
+            color: #1e293b;
+        }
+
+        p {
+            font-size: 14px;
+            color: #64748b;
+            margin: 0 0 32px 0;
+            line-height: 1.6;
+        }
+
+        /* Botón de descarga con estados animados */
+        .btn-container {
+            position: relative;
+            height: 54px;
+            margin-bottom: 20px;
+        }
+
+        .download-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #10b981;
+            color: white;
+            text-decoration: none;
+            border-radius: 14px;
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .download-btn:hover {
+            background-color: #059669;
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.5);
+        }
+
+        /* Barra de progreso oculta inicialmente */
+        .progress-container {
+            display: none;
+            width: 100%;
+            height: 12px;
+            background-color: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            border-radius: 6px;
+            transition: width 0.1s linear;
+        }
+
+        /* Modal o Ventana emergente simulada de instalación */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.4);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .modal.show {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 24px;
+            max-width: 320px;
+            width: 85%;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal.show .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .modal-btn {
+            background-color: #3b82f6;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            font-weight: 600;
+            margin-top: 20px;
+            cursor: pointer;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card" id="mainCard">
+        <div class="app-icon">★</div>
+        <h1 id="title">Descarga la aplicación de barbería dolocal</h1> 
+        <p id="description">Presiona el botón para descargar de forma segura e instalar la aplicación en tu dispositivo Android.</p>
+        
+        <div class="btn-container">
+            <button class="download-btn" id="startBtn" onclick="iniciarDescargaFlujo()">
+                Descargar e Instalar
+            </button>
+        </div>
+
+        <div class="progress-container" id="progCont">
+            <div class="progress-bar" id="progBar"></div>
+        </div>
+    </div>
+
+    <!-- Mensaje simulado de instalación -->
+    <div class="modal" id="installModal">
+        <div class="modal-content">
+            <div class="modal-icon">📦</div>
+            <h2>¿Instalar aplicación?</h2>
+            <p>La descarga ha finalizado. Toca el botón inferior para abrir el archivo e iniciar la instalación de forma manual si no se abrió automáticamente.</p>
+            <button class="modal-btn" onclick="abrirApkManual()">Abrir Instalador</button>
+        </div>
+    </div>
+
+    <script>
+        // Cambia esto por la ruta real de tu APK
+        const urlDelArchivoApk = "app/Barber Dolocal_1.apk"; 
+
+        function iniciarDescargaFlujo() {
+            const btn = document.getElementById('startBtn');
+            const progCont = document.getElementById('progCont');
+            const progBar = document.getElementById('progBar');
+            
+            // Animación: Desvanecer el botón e iniciar barra de progreso
+            btn.style.styleTarget = "none";
+            btn.style.opacity = "0";
+            btn.style.pointerEvents = "none";
+            
+            setTimeout(() => {
+                btn.style.display = "none";
+                progCont.style.display = "block";
+                
+                // Simular el progreso de la descarga con animación JavaScript
+                let progreso = 0;
+                const intervalo = setInterval(() => {
+                    progreso += Math.floor(Math.random() * 8) + 2; // Incrementos aleatorios fluidos
+                    if (progreso >= 100) {
+                        progreso = 100;
+                        clearInterval(intervalo);
+                        finalizarDescarga();
+                    }
+                    progBar.style.width = progreso + "%";
+                }, 150);
+
+                // Al mismo tiempo, el navegador inicia la descarga real en segundo plano
+                const link = document.createElement('a');
+                link.href = urlDelArchivoApk;
+                link.download = "Aplicacion.apk";
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+
+            }, 300);
+        }
+
+        function finalizarDescarga() {
+            // Mostrar ventana emergente que simula el aviso de instalación tras acabar el progreso
+            setTimeout(() => {
+                const modal = document.getElementById('installModal');
+                modal.classList.add('show');
+            }, 500);
+        }
+
+        function abrirApkManual() {
+            // Intento secundario: Al pulsar el botón del cuadro simulado, volvemos a llamar al archivo por si el usuario necesita forzar la ejecución en su gestor de descargas
+            window.location.href = urlDelArchivoApk;
+            document.getElementById('installModal').classList.remove('show');
+        }
+    </script>
+
+</body>
+</html>
